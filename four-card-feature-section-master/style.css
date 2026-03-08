@@ -1,0 +1,157 @@
+:root {
+  --team-line: hsl(0, 78%, 62%);
+  --calculator-line: hsl(212, 86%, 64%);
+  --karma-line: hsl(34, 97%, 64%);
+  --supervisor-line: hsl(180, 62%, 55%);
+  --bg-color: hsl(0, 0%, 100%);
+  --drop-shadow: hsl(212, 6%, 44%);
+  --header: hsl(234, 12%, 34%);
+  --paragraph: hsl(212, 6%, 44%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+body {
+  background-color: var(--bg-color);
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9375rem;
+  color: var(--paragraph);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+header {
+  text-align: center;
+  max-width: 30rem;
+}
+
+h2,
+h3 {
+  color: var(--header);
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 200;
+  color: var(--paragraph);
+  line-height: 125%;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 150%;
+  margin-bottom: 1rem;
+}
+
+.cards {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+
+.supervisor,
+.calculator,
+.karma,
+.team-builder {
+  display: flex;
+  flex-direction: column;
+
+  border-radius: 0.5rem;
+  box-shadow: 0 1rem 2rem -1rem var(--drop-shadow);
+  padding: 2rem;
+  width: 100%;
+  max-width: 20rem;
+}
+
+.supervisor {
+  border-top: 0.25rem solid var(--supervisor-line);
+}
+
+.team-builder {
+  border-top: 0.25rem solid var(--team-line);
+}
+
+.karma {
+  border-top: 0.25rem solid var(--karma-line);
+}
+
+.calculator {
+  border-top: 0.25rem solid var(--calculator-line);
+}
+
+img {
+  align-self: flex-end;
+  width: 3rem;
+}
+
+@media (min-width: 60rem) {
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columns w/ equal spacing*/
+    grid-template-rows: repeat(2, 1fr); /*2 rows will  be equal*/
+    align-items: center;
+  }
+
+  .supervisor {
+    grid-column: 1;
+    grid-row: 1 / span 2; /*start at row on and span 2 rows*/
+  }
+
+  .team-builder {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .karma {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .calculator {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+}
+
+footer {
+  font-size: 1rem;
+  text-align: center;
+
+  margin-bottom: 1rem;
+}
+
+footer a {
+  color: brown;
+  text-decoration: none;
+}
